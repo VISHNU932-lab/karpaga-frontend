@@ -1,0 +1,6 @@
+'use client'
+import { useState } from 'react'
+import { saveAuth } from '../../../lib/auth'
+export default function Login(){ const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [err,setErr]=useState('')
+async function submit(e:any){ e.preventDefault(); setErr(''); const res = await fetch((process.env.NEXT_PUBLIC_API_BASE||'http://localhost:4000/api')+'/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})}); const data = await res.json(); if(data.error) return setErr(data.error); saveAuth(data.token,data.user); location.href='/' }
+return <main className="container"><h1>Login</h1><form onSubmit={submit} className="card" style={{display:'grid',gap:8,maxWidth:420}}><input placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} /><input placeholder="Password" type="password" value={password} onChange={e=>setPassword(e.target.value)} /><button className="btn-primary" type="submit">Login</button>{err && <div style={{color:'crimson'}}>{err}</div>}</form></main> }
